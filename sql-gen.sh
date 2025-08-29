@@ -34,7 +34,9 @@ while IFS= read -r line; do
     echo "$line" | tr ',' ' ' | xargs -n 1 | while read -r value; do
         if [ -n "$value" ]; then
             # Constrói a sentença SQL
-            SQL_STATEMENT="UPDATE UW_PROCESS SET STATUS_CD = 'WITHDRAWN' WHERE SUBJECT_REF_ID = '$value';"
+            SQL_STATEMENT="\t\tUPDATE UW_PROCESS 
+            SET STATUS_CD = 'WITHDRAWN' 
+            WHERE SUBJECT_REF_ID = '$value';"
 
             # Escreve a sentença no arquivo de saída
             echo -e "$SQL_STATEMENT" >> "$OUTPUT_FILE"
